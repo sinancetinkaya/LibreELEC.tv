@@ -1,7 +1,7 @@
-From 22654cf308bfadb18f73e544758db9aa1d1c6a6f Mon Sep 17 00:00:00 2001
+From 52eb805ede75ecdd05f49bec8a7a630df1280c14 Mon Sep 17 00:00:00 2001
 From: Christian Hewitt <christianshewitt@gmail.com>
 Date: Mon, 22 Jun 2026 09:24:11 +0000
-Subject: [PATCH 23/39] WIP: media: dvb-frontends: avl6862: fix chip id mapping
+Subject: [PATCH 15/23] WIP: media: dvb-frontends: avl6862: fix chip id mapping
  fall-through in avl6862_attach
 
 The switch mapping the raw chip id to a model number lacked break
@@ -17,7 +17,7 @@ Signed-off-by: Christian Hewitt <christianshewitt@gmail.com>
  1 file changed, 4 insertions(+)
 
 diff --git a/drivers/media/dvb-frontends/avl6862.c b/drivers/media/dvb-frontends/avl6862.c
-index 0d8aeb027f13..9605ab8f6e37 100644
+index 0d8aeb027..9605ab8f6 100644
 --- a/drivers/media/dvb-frontends/avl6862.c
 +++ b/drivers/media/dvb-frontends/avl6862.c
 @@ -2031,12 +2031,16 @@ struct dvb_frontend *avl6862_attach(struct avl6862_config *config,
@@ -38,5 +38,5 @@ index 0d8aeb027f13..9605ab8f6e37 100644
  	dev_info(&priv->i2c->dev,
  		 "%s: found AVL%d "
 -- 
-2.43.0
+2.98.0
 

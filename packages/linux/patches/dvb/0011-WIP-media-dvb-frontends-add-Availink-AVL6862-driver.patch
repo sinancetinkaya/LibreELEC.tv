@@ -1,7 +1,7 @@
-From 762f53c176be838a36841327e15ead83b6bb7278 Mon Sep 17 00:00:00 2001
+From a0e07d712ecea6903b4be45e58b3801122bc4044 Mon Sep 17 00:00:00 2001
 From: Christian Hewitt <christianshewitt@gmail.com>
 Date: Tue, 24 Mar 2026 12:42:24 +0000
-Subject: [PATCH 06/39] WIP: media: dvb-frontends: add Availink AVL6862 driver
+Subject: [PATCH 11/23] WIP: media: dvb-frontends: add Availink AVL6862 driver
 
 Import the AVL6862 driver from TBS sources.
 
@@ -18,7 +18,7 @@ Signed-off-by: Christian Hewitt <christianshewitt@gmail.com>
  create mode 100644 drivers/media/dvb-frontends/avl6862_priv.h
 
 diff --git a/drivers/media/dvb-frontends/Kconfig b/drivers/media/dvb-frontends/Kconfig
-index 09b3eebc06ce..71b2a77e157a 100644
+index 8c2bfcebe..94052a4a2 100644
 --- a/drivers/media/dvb-frontends/Kconfig
 +++ b/drivers/media/dvb-frontends/Kconfig
 @@ -89,6 +89,15 @@ config DVB_DRXK
@@ -38,7 +38,7 @@ index 09b3eebc06ce..71b2a77e157a 100644
  	tristate "Panasonic MN88436"
  	depends on DVB_CORE && I2C
 diff --git a/drivers/media/dvb-frontends/Makefile b/drivers/media/dvb-frontends/Makefile
-index a6785b704a10..15d3e75601e8 100644
+index f16145932..6feb6d3d9 100644
 --- a/drivers/media/dvb-frontends/Makefile
 +++ b/drivers/media/dvb-frontends/Makefile
 @@ -30,6 +30,7 @@ obj-$(CONFIG_DVB_AU8522) += au8522_common.o
@@ -51,7 +51,7 @@ index a6785b704a10..15d3e75601e8 100644
  obj-$(CONFIG_DVB_CX22702) += cx22702.o
 diff --git a/drivers/media/dvb-frontends/avl6862.c b/drivers/media/dvb-frontends/avl6862.c
 new file mode 100644
-index 000000000000..654bcbff49bf
+index 000000000..654bcbff4
 --- /dev/null
 +++ b/drivers/media/dvb-frontends/avl6862.c
 @@ -0,0 +1,2054 @@
@@ -2111,7 +2111,7 @@ index 000000000000..654bcbff49bf
 +MODULE_LICENSE("GPL");
 diff --git a/drivers/media/dvb-frontends/avl6862.h b/drivers/media/dvb-frontends/avl6862.h
 new file mode 100644
-index 000000000000..895f78040285
+index 000000000..895f78040
 --- /dev/null
 +++ b/drivers/media/dvb-frontends/avl6862.h
 @@ -0,0 +1,43 @@
@@ -2160,7 +2160,7 @@ index 000000000000..895f78040285
 +#endif /* AVL6862_H */
 diff --git a/drivers/media/dvb-frontends/avl6862_priv.h b/drivers/media/dvb-frontends/avl6862_priv.h
 new file mode 100644
-index 000000000000..2bd9fd6f65a9
+index 000000000..2bd9fd6f6
 --- /dev/null
 +++ b/drivers/media/dvb-frontends/avl6862_priv.h
 @@ -0,0 +1,21822 @@
@@ -23987,5 +23987,5 @@ index 000000000000..2bd9fd6f65a9
 +
 +#endif
 -- 
-2.43.0
+2.98.0
 

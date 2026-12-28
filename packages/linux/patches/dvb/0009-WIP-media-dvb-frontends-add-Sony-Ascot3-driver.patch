@@ -1,16 +1,11 @@
-From 69bdebc3f5bed1446f04047a09380f4b3b60cddc Mon Sep 17 00:00:00 2001
+From fc8f6b07cd6ad5c1bde9ba48e45ab4e5ecb8bbb6 Mon Sep 17 00:00:00 2001
 From: Christian Hewitt <christianshewitt@gmail.com>
 Date: Tue, 7 Feb 2023 13:37:36 +0000
-Subject: [PATCH 02/39] WIP: media: dvb-frontends: add Sony Ascot3 driver
+Subject: [PATCH 09/23] WIP: media: dvb-frontends: add Sony Ascot3 driver
 
 Import the Ascot3 driver from WeTek sources.
 
 Signed-off-by: Christian Hewitt <christianshewitt@gmail.com>
-
----
-The /*comment*/ header of the Ascot2e driver mentions Ascot3 but
-analysis of the driver code shows enough differences to warrant
-a separate driver for Ascot3.
 ---
  drivers/media/dvb-frontends/Kconfig  |   7 +
  drivers/media/dvb-frontends/Makefile |   1 +
@@ -21,7 +16,7 @@ a separate driver for Ascot3.
  create mode 100644 drivers/media/dvb-frontends/ascot3.h
 
 diff --git a/drivers/media/dvb-frontends/Kconfig b/drivers/media/dvb-frontends/Kconfig
-index 8cf0218525d5..9c4f60277ad0 100644
+index 8cf021852..9c4f60277 100644
 --- a/drivers/media/dvb-frontends/Kconfig
 +++ b/drivers/media/dvb-frontends/Kconfig
 @@ -810,6 +810,13 @@ config DVB_ASCOT2E
@@ -39,7 +34,7 @@ index 8cf0218525d5..9c4f60277ad0 100644
  	tristate "AltoBeam ATBM8830/8831 DMB-TH demodulator"
  	depends on DVB_CORE && I2C
 diff --git a/drivers/media/dvb-frontends/Makefile b/drivers/media/dvb-frontends/Makefile
-index d5ba4e6d5194..9cbcb62ad515 100644
+index d5ba4e6d5..9cbcb62ad 100644
 --- a/drivers/media/dvb-frontends/Makefile
 +++ b/drivers/media/dvb-frontends/Makefile
 @@ -24,6 +24,7 @@ obj-$(CONFIG_DVB_AF9013) += af9013.o
@@ -52,7 +47,7 @@ index d5ba4e6d5194..9cbcb62ad515 100644
  obj-$(CONFIG_DVB_AU8522_DTV) += au8522_dig.o
 diff --git a/drivers/media/dvb-frontends/ascot3.c b/drivers/media/dvb-frontends/ascot3.c
 new file mode 100644
-index 000000000000..6cedd13daf85
+index 000000000..6cedd13da
 --- /dev/null
 +++ b/drivers/media/dvb-frontends/ascot3.c
 @@ -0,0 +1,570 @@
@@ -628,7 +623,7 @@ index 000000000000..6cedd13daf85
 +MODULE_LICENSE("GPL");
 diff --git a/drivers/media/dvb-frontends/ascot3.h b/drivers/media/dvb-frontends/ascot3.h
 new file mode 100644
-index 000000000000..f9a4ac3ae68b
+index 000000000..f9a4ac3ae
 --- /dev/null
 +++ b/drivers/media/dvb-frontends/ascot3.h
 @@ -0,0 +1,54 @@
@@ -687,5 +682,5 @@ index 000000000000..f9a4ac3ae68b
 +
 +#endif
 -- 
-2.43.0
+2.98.0
 

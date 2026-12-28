@@ -1,7 +1,7 @@
-From 5624098231a9f92cdd1de80e007f0c94b9c5130d Mon Sep 17 00:00:00 2001
+From 9301301f96c3638f517e90b6101b398e3954c003 Mon Sep 17 00:00:00 2001
 From: Christian Hewitt <christianshewitt@gmail.com>
 Date: Tue, 7 Feb 2023 13:38:38 +0000
-Subject: [PATCH 01/39] WIP: media: dvb-frontends: add Panasonic MN88436 driver
+Subject: [PATCH 08/23] WIP: media: dvb-frontends: add Panasonic MN88436 driver
 
 Import the MN99436 demod driver from WeTek sources. This is used in combination
 with the MxL603 tuner to support the ATSC board.
@@ -17,7 +17,7 @@ Signed-off-by: Christian Hewitt <christianshewitt@gmail.com>
  create mode 100644 drivers/media/dvb-frontends/mn88436.h
 
 diff --git a/drivers/media/dvb-frontends/Kconfig b/drivers/media/dvb-frontends/Kconfig
-index bcc97ca86ed5..8cf0218525d5 100644
+index bcc97ca86..8cf021852 100644
 --- a/drivers/media/dvb-frontends/Kconfig
 +++ b/drivers/media/dvb-frontends/Kconfig
 @@ -89,6 +89,14 @@ config DVB_DRXK
@@ -36,7 +36,7 @@ index bcc97ca86ed5..8cf0218525d5 100644
  	tristate "Panasonic MN88472"
  	depends on DVB_CORE && I2C
 diff --git a/drivers/media/dvb-frontends/Makefile b/drivers/media/dvb-frontends/Makefile
-index a93146cb428c..d5ba4e6d5194 100644
+index a93146cb4..d5ba4e6d5 100644
 --- a/drivers/media/dvb-frontends/Makefile
 +++ b/drivers/media/dvb-frontends/Makefile
 @@ -74,6 +74,7 @@ obj-$(CONFIG_DVB_M88DS3103) += m88ds3103.o
@@ -49,7 +49,7 @@ index a93146cb428c..d5ba4e6d5194 100644
  obj-$(CONFIG_DVB_MN88473) += mn88473.o
 diff --git a/drivers/media/dvb-frontends/mn88436.c b/drivers/media/dvb-frontends/mn88436.c
 new file mode 100644
-index 000000000000..799399c5a995
+index 000000000..799399c5a
 --- /dev/null
 +++ b/drivers/media/dvb-frontends/mn88436.c
 @@ -0,0 +1,363 @@
@@ -418,7 +418,7 @@ index 000000000000..799399c5a995
 +MODULE_LICENSE("GPL");
 diff --git a/drivers/media/dvb-frontends/mn88436.h b/drivers/media/dvb-frontends/mn88436.h
 new file mode 100644
-index 000000000000..2007979b6309
+index 000000000..2007979b6
 --- /dev/null
 +++ b/drivers/media/dvb-frontends/mn88436.h
 @@ -0,0 +1,43 @@
@@ -466,5 +466,5 @@ index 000000000000..2007979b6309
 +
 +#endif
 -- 
-2.43.0
+2.98.0
 

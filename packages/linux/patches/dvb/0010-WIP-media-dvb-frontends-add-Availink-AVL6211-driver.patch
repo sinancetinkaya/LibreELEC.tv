@@ -1,7 +1,7 @@
-From bf3b6929f009ba4e9973b4f2bc2c22c017bf63e9 Mon Sep 17 00:00:00 2001
+From d9a0be0db7c362de28c8db431bf5af264e705e00 Mon Sep 17 00:00:00 2001
 From: Christian Hewitt <christianshewitt@gmail.com>
 Date: Fri, 10 Feb 2023 18:19:59 +0000
-Subject: [PATCH 05/39] WIP: media: dvb-frontends: add Availink AVL6211 driver
+Subject: [PATCH 10/23] WIP: media: dvb-frontends: add Availink AVL6211 driver
 
 Import the AVL6211 driver from WeTek sources.
 
@@ -18,7 +18,7 @@ Signed-off-by: Christian Hewitt <christianshewitt@gmail.com>
  create mode 100644 drivers/media/dvb-frontends/avl6211_reg.h
 
 diff --git a/drivers/media/dvb-frontends/Kconfig b/drivers/media/dvb-frontends/Kconfig
-index c8f7d83dea54..09b3eebc06ce 100644
+index 9c4f60277..8c2bfcebe 100644
 --- a/drivers/media/dvb-frontends/Kconfig
 +++ b/drivers/media/dvb-frontends/Kconfig
 @@ -135,6 +135,13 @@ config DVB_TDA18271C2DD
@@ -36,7 +36,7 @@ index c8f7d83dea54..09b3eebc06ce 100644
  	tristate "Conexant CX24110 based"
  	depends on DVB_CORE && I2C
 diff --git a/drivers/media/dvb-frontends/Makefile b/drivers/media/dvb-frontends/Makefile
-index a3cecc45a38d..a6785b704a10 100644
+index 9cbcb62ad..f16145932 100644
 --- a/drivers/media/dvb-frontends/Makefile
 +++ b/drivers/media/dvb-frontends/Makefile
 @@ -29,6 +29,7 @@ obj-$(CONFIG_DVB_ATBM8830) += atbm8830.o
@@ -49,7 +49,7 @@ index a3cecc45a38d..a6785b704a10 100644
  obj-$(CONFIG_DVB_CX22702) += cx22702.o
 diff --git a/drivers/media/dvb-frontends/avl6211.c b/drivers/media/dvb-frontends/avl6211.c
 new file mode 100644
-index 000000000000..f4c63d7ce4cf
+index 000000000..f4c63d7ce
 --- /dev/null
 +++ b/drivers/media/dvb-frontends/avl6211.c
 @@ -0,0 +1,2078 @@
@@ -2133,7 +2133,7 @@ index 000000000000..f4c63d7ce4cf
 +MODULE_LICENSE("GPL");
 diff --git a/drivers/media/dvb-frontends/avl6211.h b/drivers/media/dvb-frontends/avl6211.h
 new file mode 100644
-index 000000000000..ab0892894d5e
+index 000000000..ab0892894
 --- /dev/null
 +++ b/drivers/media/dvb-frontends/avl6211.h
 @@ -0,0 +1,130 @@
@@ -2269,7 +2269,7 @@ index 000000000000..ab0892894d5e
 +#endif
 diff --git a/drivers/media/dvb-frontends/avl6211_reg.h b/drivers/media/dvb-frontends/avl6211_reg.h
 new file mode 100644
-index 000000000000..8d06b93c235f
+index 000000000..8d06b93c2
 --- /dev/null
 +++ b/drivers/media/dvb-frontends/avl6211_reg.h
 @@ -0,0 +1,84 @@
@@ -2358,5 +2358,5 @@ index 000000000000..8d06b93c235f
 +
 +#endif
 -- 
-2.43.0
+2.98.0
 

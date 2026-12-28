@@ -1,7 +1,7 @@
-From b624a2fdcf00d6b2600a31174a65570c6d4907c3 Mon Sep 17 00:00:00 2001
+From 332feff587dab5826c7642e79e0dd8f4283fd18d Mon Sep 17 00:00:00 2001
 From: Christian Hewitt <christianshewitt@gmail.com>
 Date: Fri, 13 Jan 2023 07:31:58 +0000
-Subject: [PATCH 07/39] WIP: media: tuners: add MxL603/MxL608 tuner drivers
+Subject: [PATCH 12/23] WIP: media: tuners: add MxL603/MxL608 tuner drivers
 
 MxL608 is often paired with the second generation AVL6862/AVL6762
 demod chips. MxL603 is often paired with the older AVL6211 demod
@@ -29,7 +29,7 @@ Signed-off-by: Christian Hewitt <christianshewitt@gmail.com>
  create mode 100644 drivers/media/tuners/mxl60x_common.h
 
 diff --git a/drivers/media/tuners/Kconfig b/drivers/media/tuners/Kconfig
-index 0c01b0298099..215c2e8f45e4 100644
+index 0c01b0298..215c2e8f4 100644
 --- a/drivers/media/tuners/Kconfig
 +++ b/drivers/media/tuners/Kconfig
 @@ -153,6 +153,29 @@ config MEDIA_TUNER_MXL5007T
@@ -63,7 +63,7 @@ index 0c01b0298099..215c2e8f45e4 100644
  	tristate "Sharp QM1D1B0004 tuner"
  	depends on MEDIA_SUPPORT && I2C
 diff --git a/drivers/media/tuners/Makefile b/drivers/media/tuners/Makefile
-index bd350a285aad..48cb96475d26 100644
+index bd350a285..48cb96475 100644
 --- a/drivers/media/tuners/Makefile
 +++ b/drivers/media/tuners/Makefile
 @@ -26,6 +26,9 @@ obj-$(CONFIG_MEDIA_TUNER_MT2266) += mt2266.o
@@ -78,7 +78,7 @@ index bd350a285aad..48cb96475d26 100644
  obj-$(CONFIG_MEDIA_TUNER_QT1010) += qt1010.o
 diff --git a/drivers/media/tuners/mxl603.c b/drivers/media/tuners/mxl603.c
 new file mode 100644
-index 000000000000..bbbe79e168a2
+index 000000000..bbbe79e16
 --- /dev/null
 +++ b/drivers/media/tuners/mxl603.c
 @@ -0,0 +1,40 @@
@@ -124,7 +124,7 @@ index 000000000000..bbbe79e168a2
 +MODULE_LICENSE("GPL");
 diff --git a/drivers/media/tuners/mxl603.h b/drivers/media/tuners/mxl603.h
 new file mode 100644
-index 000000000000..4b7d0993f941
+index 000000000..4b7d0993f
 --- /dev/null
 +++ b/drivers/media/tuners/mxl603.h
 @@ -0,0 +1,68 @@
@@ -198,7 +198,7 @@ index 000000000000..4b7d0993f941
 +#endif /* __MXL603_H__ */
 diff --git a/drivers/media/tuners/mxl608.c b/drivers/media/tuners/mxl608.c
 new file mode 100644
-index 000000000000..bc3ccd61775d
+index 000000000..bc3ccd617
 --- /dev/null
 +++ b/drivers/media/tuners/mxl608.c
 @@ -0,0 +1,41 @@
@@ -245,7 +245,7 @@ index 000000000000..bc3ccd61775d
 +MODULE_LICENSE("GPL");
 diff --git a/drivers/media/tuners/mxl608.h b/drivers/media/tuners/mxl608.h
 new file mode 100644
-index 000000000000..3d63f1fcb8c4
+index 000000000..3d63f1fcb
 --- /dev/null
 +++ b/drivers/media/tuners/mxl608.h
 @@ -0,0 +1,70 @@
@@ -321,7 +321,7 @@ index 000000000000..3d63f1fcb8c4
 +#endif /* __MXL608_H__ */
 diff --git a/drivers/media/tuners/mxl60x_common.c b/drivers/media/tuners/mxl60x_common.c
 new file mode 100644
-index 000000000000..24cd1fe1728f
+index 000000000..24cd1fe17
 --- /dev/null
 +++ b/drivers/media/tuners/mxl60x_common.c
 @@ -0,0 +1,1076 @@
@@ -1403,7 +1403,7 @@ index 000000000000..24cd1fe1728f
 +MODULE_LICENSE("GPL");
 diff --git a/drivers/media/tuners/mxl60x_common.h b/drivers/media/tuners/mxl60x_common.h
 new file mode 100644
-index 000000000000..691e7f416da2
+index 000000000..691e7f416
 --- /dev/null
 +++ b/drivers/media/tuners/mxl60x_common.h
 @@ -0,0 +1,73 @@
@@ -1481,5 +1481,5 @@ index 000000000000..691e7f416da2
 +
 +#endif /* __MXL60X_COMMON_H__ */
 -- 
-2.43.0
+2.98.0
 

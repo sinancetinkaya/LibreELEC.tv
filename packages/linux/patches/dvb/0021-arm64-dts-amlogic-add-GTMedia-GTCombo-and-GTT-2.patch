@@ -1,0 +1,504 @@
+From 09e2204d5d079cc309ab3a3ea9e8ba2dfd7758df Mon Sep 17 00:00:00 2001
+From: Marek Czerski <m.czerski@ap-tech.pl>
+Date: Mon, 12 Oct 2026 20:59:36 +0200
+Subject: [PATCH 21/23] arm64: dts: amlogic: add GTMedia GTCombo and GTT-2
+
+Add the device trees of two set-top boxes with DVB frontends on the
+demux TS inputs, described with the frontend graph binding (TS input
+port of the demux linked to the TS output of the demodulator, tuner
+linked to the demodulator's IF input).
+
+GTMedia GTCombo (S905X3, SM1): HDMI sound, Ethernet, and two frontends
+powered by GPIOA_15:
+- TS0 (tsin_ao_a, serial): Sony CXD2856 (cxd2878 driver) on i2c2 with a
+  Montage M88TC6800 tuner behind its I2C gate, DVB-T/T2/C.
+- TS1 (tsin_b on GPIOZ, parallel): Montage M88RS6060 (M88DM6K) with its
+  internal tuner, DVB-S/S2.
+
+GTMedia GTT-2 (S905D, GXL), based on the P23x/Q20x boards: FD650 front
+panel display on a GPIO I2C bus, and TS0 (tsin_a, parallel): Sony
+CXD2878 on i2c_B with a MaxLinear MxL603 tuner behind its I2C gate,
+DVB-T/T2/C. The frontend settings are those of the LibreELEC GTT-2
+support (16 MHz MxL603 crystal, 5 MHz IF, inverted IF).
+
+Assisted-by: Claude:claude-opus-5-5
+---
+ arch/arm64/boot/dts/amlogic/Makefile          |   2 +
+ .../amlogic/meson-gxl-s905d-gtmedia-gtt2.dts  | 176 ++++++++++++
+ .../dts/amlogic/meson-sm1-gtmedia-gtcombo.dts | 261 ++++++++++++++++++
+ 3 files changed, 439 insertions(+)
+ create mode 100644 arch/arm64/boot/dts/amlogic/meson-gxl-s905d-gtmedia-gtt2.dts
+ create mode 100644 arch/arm64/boot/dts/amlogic/meson-sm1-gtmedia-gtcombo.dts
+
+diff --git a/arch/arm64/boot/dts/amlogic/Makefile b/arch/arm64/boot/dts/amlogic/Makefile
+index 57bc440fa..d14edefda 100644
+--- a/arch/arm64/boot/dts/amlogic/Makefile
++++ b/arch/arm64/boot/dts/amlogic/Makefile
+@@ -54,6 +54,7 @@ dtb-$(CONFIG_ARCH_MESON) += meson-gxbb-wetek-play2.dtb
+ dtb-$(CONFIG_ARCH_MESON) += meson-gxl-s805x-libretech-ac.dtb
+ dtb-$(CONFIG_ARCH_MESON) += meson-gxl-s805x-p241.dtb
+ dtb-$(CONFIG_ARCH_MESON) += meson-gxl-s805y-xiaomi-aquaman.dtb
++dtb-$(CONFIG_ARCH_MESON) += meson-gxl-s905d-gtmedia-gtt2.dtb
+ dtb-$(CONFIG_ARCH_MESON) += meson-gxl-s905d-libretech-pc.dtb
+ dtb-$(CONFIG_ARCH_MESON) += meson-gxl-s905d-mecool-kii-pro.dtb
+ dtb-$(CONFIG_ARCH_MESON) += meson-gxl-s905d-p230.dtb
+@@ -91,6 +92,7 @@ dtb-$(CONFIG_ARCH_MESON) += meson-sm1-a95xf3-air-gbit.dtb
+ dtb-$(CONFIG_ARCH_MESON) += meson-sm1-a95xf3-air.dtb
+ dtb-$(CONFIG_ARCH_MESON) += meson-sm1-bananapi-m2-pro.dtb
+ dtb-$(CONFIG_ARCH_MESON) += meson-sm1-bananapi-m5.dtb
++dtb-$(CONFIG_ARCH_MESON) += meson-sm1-gtmedia-gtcombo.dtb
+ dtb-$(CONFIG_ARCH_MESON) += meson-sm1-h96-max.dtb
+ dtb-$(CONFIG_ARCH_MESON) += meson-sm1-khadas-vim3l.dtb
+ dtb-$(CONFIG_ARCH_MESON) += meson-sm1-khadas-vim3l-ts050.dtb
+diff --git a/arch/arm64/boot/dts/amlogic/meson-gxl-s905d-gtmedia-gtt2.dts b/arch/arm64/boot/dts/amlogic/meson-gxl-s905d-gtmedia-gtt2.dts
+new file mode 100644
+index 000000000..362419094
+--- /dev/null
++++ b/arch/arm64/boot/dts/amlogic/meson-gxl-s905d-gtmedia-gtt2.dts
+@@ -0,0 +1,176 @@
++// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
++/*
++ * Copyright (c) 2026 Marek Czerski <m.czerski@ap-tech.pl>
++ */
++
++/dts-v1/;
++
++#include "meson-gxl-s905d.dtsi"
++#include "meson-gx-p23x-q20x.dtsi"
++#include <dt-bindings/gpio/gpio.h>
++
++/ {
++	compatible = "gtmedia,gtt2", "amlogic,s905d", "amlogic,meson-gxl";
++	model = "GTMedia GTT-2";
++
++	/* CXD2878 crystal */
++	xtal_cxd2878: clock-24000000 {
++		compatible = "fixed-clock";
++		#clock-cells = <0>;
++		clock-frequency = <24000000>;
++	};
++
++	/* MxL603 crystal */
++	xtal_mxl603: clock-16000000 {
++		compatible = "fixed-clock";
++		#clock-cells = <0>;
++		clock-frequency = <16000000>;
++	};
++
++	i2c-display {
++		compatible = "i2c-gpio";
++		sda-gpios = <&gpio GPIODV_23 (GPIO_ACTIVE_HIGH | GPIO_OPEN_DRAIN)>;
++		scl-gpios = <&gpio GPIODV_22 (GPIO_ACTIVE_HIGH | GPIO_OPEN_DRAIN)>;
++		i2c-gpio,delay-us = <5>;
++		#address-cells = <1>;
++		#size-cells = <0>;
++
++		display@24 {
++			compatible = "fdhisi,fd650", "titanmec,tm1650";
++			reg = <0x24>;
++
++			digits {
++				#address-cells = <1>;
++				#size-cells = <0>;
++
++				digit@0 {
++					reg = <0>;
++					segments = <3 0>, <3 6>, <3 4>, <3 2>,
++						   <3 1>, <3 7>, <3 5>;
++				};
++
++				digit@1 {
++					reg = <1>;
++					segments = <2 0>, <2 6>, <2 4>, <2 2>,
++						   <2 1>, <2 7>, <2 5>;
++				};
++
++				digit@2 {
++					reg = <2>;
++					segments = <1 0>, <1 6>, <1 4>, <1 2>,
++						   <1 1>, <1 7>, <1 5>;
++				};
++
++				digit@3 {
++					reg = <3>;
++					segments = <0 0>, <0 6>, <0 4>, <0 2>,
++						   <0 1>, <0 7>, <0 5>;
++				};
++			};
++
++			leds {
++				#address-cells = <2>;
++				#size-cells = <0>;
++
++				led@2,3 {
++					reg = <2 3>;
++					function = "colon";
++				};
++			};
++		};
++	};
++};
++
++/* TS0: tsin_a, parallel (vendor ts0 = "parallel", ts0_control = 0) */
++&demux {
++	pinctrl-0 = <&tsin_a_parallel_pins>;
++	pinctrl-names = "default";
++	status = "okay";
++
++	ports {
++		#address-cells = <1>;
++		#size-cells = <0>;
++
++		port@0 {
++			reg = <0>;
++
++			demux_ts0: endpoint {
++				remote-endpoint = <&cxd2878_ts>;
++				bus-width = <8>;
++			};
++		};
++	};
++};
++
++/* P231 has only internal PHY port */
++&ethmac {
++	phy-mode = "rmii";
++	phy-handle = <&internal_phy>;
++};
++
++&i2c_B {
++	status = "okay";
++	pinctrl-0 = <&i2c_b_pins>;
++	pinctrl-names = "default";
++
++	demodulator@6c {
++		compatible = "sony,cxd2878";
++		reg = <0x6c>;
++		clocks = <&xtal_cxd2878>;
++		reset-gpios = <&gpio GPIODV_24 GPIO_ACTIVE_LOW>;
++
++		i2c-gate {
++			#address-cells = <1>;
++			#size-cells = <0>;
++
++			tuner@63 {
++				compatible = "maxlinear,mxl603";
++				reg = <0x63>;
++				clocks = <&xtal_mxl603>;
++				maxlinear,xtal-cap = <16>;
++				maxlinear,invert-if;
++
++				ports {
++					#address-cells = <1>;
++					#size-cells = <0>;
++
++					port@1 {
++						reg = <1>;
++
++						mxl603_if: endpoint {
++							remote-endpoint = <&cxd2878_if>;
++						};
++					};
++				};
++			};
++		};
++
++		ports {
++			#address-cells = <1>;
++			#size-cells = <0>;
++
++			port@0 {
++				reg = <0>;
++
++				cxd2878_if: endpoint {
++					remote-endpoint = <&mxl603_if>;
++				};
++			};
++
++			port@1 {
++				reg = <1>;
++
++				cxd2878_ts: endpoint {
++					remote-endpoint = <&demux_ts0>;
++					bus-width = <8>;
++				};
++			};
++		};
++	};
++};
++
++&sd_emmc_a {
++	sdio: wifi@1 {
++		reg = <1>;
++	};
++};
+diff --git a/arch/arm64/boot/dts/amlogic/meson-sm1-gtmedia-gtcombo.dts b/arch/arm64/boot/dts/amlogic/meson-sm1-gtmedia-gtcombo.dts
+new file mode 100644
+index 000000000..842489c41
+--- /dev/null
++++ b/arch/arm64/boot/dts/amlogic/meson-sm1-gtmedia-gtcombo.dts
+@@ -0,0 +1,261 @@
++// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
++/*
++ * Copyright (c) 2026 Marek Czerski <m.czerski@ap-tech.pl>
++ */
++
++/dts-v1/;
++
++#include "meson-sm1-ac2xx.dtsi"
++#include <dt-bindings/sound/meson-g12a-tohdmitx.h>
++
++/ {
++	compatible = "gtmedia,gtcombo", "amlogic,sm1";
++	model = "GTMedia GTCombo";
++
++	/* CXD2878 crystal (vendor fe0_demod_xtal = <1>: 24 MHz) */
++	xtal_cxd2878: clock-24000000 {
++		compatible = "fixed-clock";
++		#clock-cells = <0>;
++		clock-frequency = <24000000>;
++	};
++
++	/* M88TC6800 and M88RS6060 crystals, one node for both */
++	xtal_m88: clock-27000000 {
++		compatible = "fixed-clock";
++		#clock-cells = <0>;
++		clock-frequency = <27000000>;
++	};
++
++	/* GPIOA_15 low powers the DVB frontends (vendor dvb_power_value = 0) */
++	dvb_power: regulator-dvb-power {
++		compatible = "regulator-fixed";
++		regulator-name = "DVB_POWER";
++		regulator-min-microvolt = <3300000>;
++		regulator-max-microvolt = <3300000>;
++		gpio = <&gpio GPIOA_15 GPIO_ACTIVE_LOW>;
++		regulator-always-on;
++	};
++
++	sound {
++		compatible = "amlogic,axg-sound-card";
++		model = "GTCOMBO";
++		audio-aux-devs = <&tdmout_b>;
++		audio-routing = "TDMOUT_B IN 0", "FRDDR_A OUT 1",
++				"TDMOUT_B IN 1", "FRDDR_B OUT 1",
++				"TDMOUT_B IN 2", "FRDDR_C OUT 1",
++				"TDM_B Playback", "TDMOUT_B OUT";
++
++		clocks = <&clkc CLKID_MPLL2>,
++			 <&clkc CLKID_MPLL0>,
++			 <&clkc CLKID_MPLL1>;
++
++		assigned-clocks = <&clkc CLKID_MPLL2>,
++				  <&clkc CLKID_MPLL0>,
++				  <&clkc CLKID_MPLL1>;
++		assigned-clock-rates = <294912000>,
++				       <270950400>,
++				       <393216000>;
++
++		dai-link-0 {
++			sound-dai = <&frddr_a>;
++		};
++
++		dai-link-1 {
++			sound-dai = <&frddr_b>;
++		};
++
++		dai-link-2 {
++			sound-dai = <&frddr_c>;
++		};
++
++		/* 8ch hdmi interface */
++		dai-link-3 {
++			sound-dai = <&tdmif_b>;
++			dai-format = "i2s";
++			dai-tdm-slot-tx-mask-0 = <1 1>;
++			dai-tdm-slot-tx-mask-1 = <1 1>;
++			dai-tdm-slot-tx-mask-2 = <1 1>;
++			dai-tdm-slot-tx-mask-3 = <1 1>;
++			mclk-fs = <256>;
++
++			codec {
++				sound-dai = <&tohdmitx TOHDMITX_I2S_IN_B>;
++			};
++		};
++
++		/* hdmi glue */
++		dai-link-4 {
++			sound-dai = <&tohdmitx TOHDMITX_I2S_OUT>;
++
++			codec {
++				sound-dai = <&hdmi_tx>;
++			};
++		};
++	};
++};
++
++&arb {
++	status = "okay";
++};
++
++/* CEC works on this board through AO-CEC-A, not AO-CEC-B (same pin, GPIOH_3) */
++&cec_AO {
++	status = "okay";
++};
++
++&cecb_AO {
++	status = "disabled";
++};
++
++&clkc_audio {
++	status = "okay";
++};
++
++&demux {
++	pinctrl-0 = <&tsin_ao_a_pins>, <&tsin_b_z_parallel_pins>;
++	pinctrl-names = "default";
++	status = "okay";
++
++	ports {
++		#address-cells = <1>;
++		#size-cells = <0>;
++
++		/* TS0: tsin_ao_a, serial */
++		port@0 {
++			reg = <0>;
++
++			demux_ts0: endpoint {
++				remote-endpoint = <&cxd2878_ts>;
++				bus-width = <1>;
++				/* the vendor's ts0_control = 0x800, FEC_CLK */
++				pclk-sample = <0>;
++			};
++		};
++
++		/* TS1: tsin_b on GPIOZ, parallel */
++		port@1 {
++			reg = <1>;
++
++			demux_ts1: endpoint {
++				remote-endpoint = <&m88rs6060_ts>;
++				bus-width = <8>;
++			};
++		};
++	};
++};
++
++&ethmac {
++	status = "okay";
++	phy-handle = <&internal_ephy>;
++	phy-mode = "rmii";
++};
++
++&frddr_a {
++	status = "okay";
++};
++
++&frddr_b {
++	status = "okay";
++};
++
++&frddr_c {
++	status = "okay";
++};
++
++/*
++ * DVB frontends: fe0 is the CXD2878 with the M88TC6800 (M88TC6K) tuner
++ * behind its I2C gate, fe1 the M88DM6K, driven by the m88rs6060 driver.
++ */
++&i2c2 {
++	status = "okay";
++	pinctrl-0 = <&i2c2_sda_z_pins>, <&i2c2_sck_z_pins>;
++	pinctrl-names = "default";
++
++	demodulator@69 {
++		compatible = "montage,m88rs6060";
++		reg = <0x69>;
++		clocks = <&xtal_m88>;
++		reset-gpios = <&gpio GPIOZ_1 GPIO_ACTIVE_LOW>;
++
++		ports {
++			#address-cells = <1>;
++			#size-cells = <0>;
++
++			port@1 {
++				reg = <1>;
++
++				m88rs6060_ts: endpoint {
++					remote-endpoint = <&demux_ts1>;
++					bus-width = <8>;
++				};
++			};
++		};
++	};
++
++	demodulator@6c {
++		compatible = "sony,cxd2878";
++		reg = <0x6c>;
++		clocks = <&xtal_cxd2878>;
++		reset-gpios = <&gpio GPIOZ_6 GPIO_ACTIVE_LOW>;
++
++		i2c-gate {
++			#address-cells = <1>;
++			#size-cells = <0>;
++
++			tuner@64 {
++				compatible = "montage,m88tc6800";
++				reg = <0x64>;
++				clocks = <&xtal_m88>;
++				montage,xtal-cap = <24>;
++
++				ports {
++					#address-cells = <1>;
++					#size-cells = <0>;
++
++					port@1 {
++						reg = <1>;
++
++						m88tc6800_if: endpoint {
++							remote-endpoint = <&cxd2878_if>;
++						};
++					};
++				};
++			};
++		};
++
++		ports {
++			#address-cells = <1>;
++			#size-cells = <0>;
++
++			port@0 {
++				reg = <0>;
++
++				cxd2878_if: endpoint {
++					remote-endpoint = <&m88tc6800_if>;
++				};
++			};
++
++			/* serial on TSDATA0, as configured on le-13-amlogic-dvb */
++			port@1 {
++				reg = <1>;
++
++				cxd2878_ts: endpoint {
++					remote-endpoint = <&demux_ts0>;
++					bus-width = <1>;
++				};
++			};
++		};
++	};
++};
++
++&tdmif_b {
++	status = "okay";
++};
++
++&tdmout_b {
++	status = "okay";
++};
++
++&tohdmitx {
++	status = "okay";
++};
+-- 
+2.98.0
+
